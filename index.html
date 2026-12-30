@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التوكيل لصيانة الموبايلات</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f4f2;
+  --card:#ffffff;
+  --ink:#111111;
+  --mute:#555555;
+  --line:#dededa;
+  --hero:#0e0e0e;
+  --heroink:#ffffff;
+  --accent:#facc15;
+  --accent-hover:#eab308;
+  --onaccent:#111111;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0b0b0b;
+    --card:#161616;
+    --ink:#f5f5f5;
+    --mute:#b3b3b3;
+    --line:#2b2b2b;
+    --hero:#000000;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b0b0b;
+  --card:#161616;
+  --ink:#f5f5f5;
+  --mute:#b3b3b3;
+  --line:#2b2b2b;
+  --hero:#000000;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Alexandria,Tahoma,sans-serif}
+header{background:var(--hero);color:var(--heroink);padding:40px 20px;border-bottom:4px solid var(--accent)}
+.in{max-width:760px;margin:auto}
+h1{font-size:clamp(52px,15vw,104px);line-height:1.15;margin:0;font-weight:800;color:var(--accent)}
+header p{margin:6px 0 20px;font-size:18px}
+header p.sub{margin:0 0 18px;font-size:16px;color:#d4d4d4}
+h2{font-size:24px;margin:36px 0 12px}
+section{padding:0 20px}
+.btn{display:inline-block;background:var(--accent);color:var(--onaccent);border:0;border-radius:10px;padding:12px 22px;font:600 16px Alexandria,Tahoma,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--accent-hover)}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sec:hover{background:var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.s{font:inherit;text-align:start;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:border-color .15s}
+.s:hover{border-color:var(--accent)}
+.s b{display:block}.s span{font-size:13px;color:var(--mute)}
+.s[aria-pressed="true"]{border:2px solid var(--accent)}
+ol{padding-inline-start:22px}
+form{display:grid;gap:10px}
+[hidden]{display:none!important}
+input,textarea,select{font:inherit;width:100%;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.hint{font-size:13px;color:var(--mute);margin-top:-4px}
+.preview-box{margin-top:14px;background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:16px}
+.preview-box h3{margin:0 0 8px;font-size:18px}
+.preview-box pre{margin:0 0 12px;white-space:pre-wrap;font:inherit;font-size:15px;background:var(--bg);padding:12px;border-radius:8px;border:1px solid var(--line)}
+footer{margin-top:40px;border-top:2px solid var(--accent);padding:20px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>التوكيل</h1>
+<p>صيانة موبايلات: نكشف على العطل ونقولك التكلفة قبل ما نبدأ.</p>
+<p class="sub">المهندس احمد شمس</p>
+<div class="acts">
+  <a class="btn" href="#book">احجز تصليح</a>
+  <a class="btn" href="tel:+201099438890">اتصل بينا</a>
+  <a class="btn" href="https://wa.me/201099438890" target="_blank" rel="noopener">واتساب</a>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84+%D8%A7%D9%84%D8%AA%D9%88%D9%83%D9%8A%D9%84+%D9%85%D9%88%D9%82%D9%81+%D8%A7%D9%84%D8%B9%D9%88%D8%A7%D9%8A%D8%AF" target="_blank" rel="noopener">مكاننا على الخريطة</a>
+</div>
+</div></header>
+<main>
+<section class="in">
+<h2>موبايلك فيه إيه؟</h2>
+<div class="grid" id="services"></div>
+<h2>بنشتغل إزاي</h2>
+<ol>
+<li>تبعتلنا نوع الموبايل والعطل.</li>
+<li>نكشف على الجهاز ونحدد المشكلة.</li>
+<li>نقولك السعر، وما نبدأش غير بموافقتك.</li>
+<li>تستلم موبايلك وتجربه قدامنا.</li>
+</ol>
+</section>
+<section class="in" id="book">
+<h2>احجز تصليح</h2>
+<form id="f">
+<input id="name" placeholder="اسمك" aria-label="اسمك" required>
+<select id="brand" aria-label="الشركة" required></select>
+<select id="model" aria-label="الموديل" required disabled></select>
+<div id="modelNote" class="hint" hidden>الموديلات مش متسجلة للماركة دي — اكتب اسم الموبايل يدوي تحت.</div>
+<input id="other" placeholder="اكتب اسم الموبايل" aria-label="اسم الموبايل" hidden disabled required>
+<textarea id="fault" rows="3" placeholder="اوصف العطل" aria-label="العطل" required></textarea>
+<button class="btn" type="submit">معاينة الطلب قبل الإرسال</button>
+<div id="msg" role="status" class="hint"></div>
+</form>
+
+<div id="previewBox" class="preview-box" hidden>
+  <h3>مراجعة رسالة واتساب قبل الإرسال</h3>
+  <pre id="previewText"></pre>
+  <div class="acts">
+    <button type="button" class="btn" id="confirmSend">تأكيد وإرسال على واتساب</button>
+    <button type="button" class="btn sec" id="editOrder">تعديل البيانات</button>
+  </div>
+</div>
+</section>
+<style>
+.eltawkeel-box{background:#111;color:#f5f5f5;border:1px solid #2a2a2a;border-top:4px solid #facc15;border-radius:14px;padding:24px 20px;margin:24px auto;max-width:720px;line-height:1.7}
+.eltawkeel-box h2{color:#facc15;font-size:1.45rem;margin:0 0 10px}
+.eltawkeel-box>p{margin:0 0 16px}
+.eltawkeel-box ol{list-style:none;padding:0;margin:0 0 18px;counter-reset:step}
+.eltawkeel-box ol li{counter-increment:step;background:#1a1a1a;border-right:3px solid #facc15;border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:.95rem}
+.eltawkeel-box ol li::before{content:counter(step) ". ";color:#facc15;font-weight:700}
+.eltawkeel-box .note{font-size:.9rem;color:#b3b3b3;margin-bottom:18px}
+.eltawkeel-box .btn-whatsapp{display:block;text-align:center;background:#facc15;color:#111;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px}
+.warranty-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px}
+.warranty-card{background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:18px 16px;text-align:center}
+.warranty-duration{display:inline-block;background:#facc15;color:#111;font-weight:800;font-size:1.2rem;padding:4px 16px;border-radius:999px;margin-bottom:10px}
+.warranty-card h3{font-size:1.1rem;margin:0 0 6px}
+.warranty-card p{color:#ccc;font-size:.92rem}
+.warranty-terms{background:#161616;border-right:3px solid #facc15;border-radius:8px;padding:14px 16px}
+.warranty-terms h4{color:#facc15;margin:0 0 8px}
+.warranty-terms ul{padding-right:18px;color:#d4d4d4;font-size:.9rem}
+.qr-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:24px 20px;text-align:center;margin:24px auto}
+.qr-card h2{margin:0 0 8px}
+.qr-card p{margin:0 0 14px;color:var(--mute)}
+.qr-card img{width:min(220px,70vw);height:auto;border-radius:12px;border:8px solid var(--accent)}
+</style>
+<section class="in qr-card" id="qr">
+<h2>امسح الكود وافتح الموقع</h2>
+<p>QR الخاص بموقع التوكيل لصيانة الموبايلات</p>
+<img src="qr-eltawkeel.png" alt="رمز QR لموقع التوكيل">
+</section>
+<section class="eltawkeel-box" id="pickup">
+<h2>مش فاضي تيجي؟ إحنا نيجي لك</h2>
+<p>بنستلم موبايلك من البيت أو الشغل في <strong>كفر الدوار</strong>، نكشف عليه، نبلغك بالتكلفة قبل ما نبدأ، ونرجّعه لك متصان ومجرب.</p>
+<ol>
+<li><strong>اطلب الخدمة أونلاين:</strong> ابعت نوع الموبايل والعطل على واتساب مع عنوانك.</li>
+<li><strong>استلام آمن:</strong> نستلم الجهاز منك في الموعد اللي يناسبك.</li>
+<li><strong>كشف وموافقة:</strong> نحدد العطل ونقولك السعر النهائي، وما نبدأش غير بموافقتك.</li>
+<li><strong>تسليم وتجربة:</strong> تستلم جهازك وتجرّبه بنفسك قبل الدفع.</li>
+</ol>
+<p class="note">متاح أيضًا التنسيق أونلاين للاستلام والتسليم في المناطق المجاورة.</p>
+<a href="https://wa.me/201099438890?text=السلام%20عليكم،%20عايز%20أطلب%20خدمة%20استلام%20وتسليم%20موبايل%20للصيانة.%0Aنوع%20الجهاز:%0Aالعطل:%0Aالعنوان:" class="btn-whatsapp" target="_blank" rel="noopener">اطلب استلام من البيت عبر واتساب</a>
+</section>
+<section class="eltawkeel-box" id="warranty">
+<h2>شهادة ضمان التوكيل</h2>
+<p>إحنا واثقين في شغلنا وقطع الغيار اللي بنركبها، وعشان تطمئن دي سياسة الضمان المعتمدة عندنا:</p>
+<div class="warranty-cards">
+<div class="warranty-card"><div class="warranty-duration">14 يوم</div><h3>أي قطعة صيانة</h3><p>ضمان على قطع الغيار المستبدلة (شاشات، فلاتات، سوكيت شحن، وغيرها) ضد عيوب الصناعة أو التركيب.</p></div>
+<div class="warranty-card"><div class="warranty-duration">6 شهور</div><h3>البطاريات</h3><p>ضمان استبدال للبطارية ضد عيوب الصناعة أو الهبوط المفاجئ غير الطبيعي في الأداء.</p></div>
+</div>
+<div class="warranty-terms"><h4>شروط الضمان:</h4><ul>
+<li>الضمان ساري بـ <strong>استيكر الضمان</strong> أو إيصال الاستلام/رسالة الواتساب المسجل فيها تاريخ الصيانة ونوع الجهاز.</li>
+<li>لا يشمل الضمان أعطال <strong>الكسر، السوائل، سوء الاستخدام، الشواحن غير الأصلية</strong>، أو فتح الجهاز عند مكان آخر.</li>
+<li>يتم فحص الجهاز أولًا للتأكد من أن العطل ضمن الضمان قبل الاستبدال أو الإصلاح.</li>
+</ul></div>
+</section>
+<section class="in">
+<h2>أسئلة بتتكرر</h2>
+<details><summary>التصليح بيتكلف كام؟</summary>على حسب الموبايل والعطل. بنقولك السعر بعد الكشف وقبل ما نبدأ.</details>
+<details><summary>مواعيدكم إيه؟</summary>من 10 الصبح لـ 12 بالليل.</details>
+<details><summary>أعمل إيه قبل ما أجيب الموبايل؟</summary>لو الموبايل شغال، خد نسخة احتياطية من صورك وأرقامك.</details>
+<details><summary>انتوا فين؟</summary>محل التوكيل اول شارع موقف العوايد.</details>
+</section>
+</main>
+<footer><div class="in">
+<b>التوكيل لصيانة الموبايلات</b><br>
+المهندس احمد شمس<br>
+العنوان: محل التوكيل اول شارع موقف العوايد<br>
+المواعيد: من 10 الصبح لـ 12 بالليل<br>
+التليفون: <a href="tel:+201099438890" style="color:inherit" dir="ltr">01099438890</a>
+</div></footer>
+<script>
+const WHATSAPP='201099438890';
+const $=id=>document.getElementById(id);
+
+[['الشاشة','مكسورة أو التاتش مش شغال'],['البطارية','بتفصل أو بتخلص بسرعة'],['الشحن','مش بيشحن أو السوكت بايظ'],['البوردة','فاصل خالص أو بيعيد تشغيل'],['الكاميرا والحساسات','الصورة أو البصمة أو الوش'],['السوفت وير','تهنيج أو واقف على اللوجو']].forEach(([t,d])=>{
+ const b=document.createElement('button');b.type='button';b.className='s';b.setAttribute('aria-pressed','false');
+ b.innerHTML='<b>'+t+'</b><span>'+d+'</span>';
+ b.onclick=()=>{
+   for(const x of $('services').children)x.setAttribute('aria-pressed',x===b);
+   $('fault').value=t+': '+d;
+   $('previewBox').hidden=true;
+   $('book').scrollIntoView();
+ };
+ $('services').append(b);
+});
+
+const PHONES={
+'Apple iPhone':'6s,6s Plus,SE (2016),7,7 Plus,8,8 Plus,X,XR,XS,XS Max,11,11 Pro,11 Pro Max,SE (2020),12 mini,12,12 Pro,12 Pro Max,13 mini,13,13 Pro,13 Pro Max,SE (2022),14,14 Plus,14 Pro,14 Pro Max,15,15 Plus,15 Pro,15 Pro Max,16,16 Plus,16 Pro,16 Pro Max,16e,17,Air,17 Pro,17 Pro Max,17e',
+'Samsung':'J1,J2,J2 Prime,J3,J5,J5 Prime,J7,J7 Prime,J4,J4 Plus,J6,J6 Plus,J8,Grand Prime Plus,A3,A5,A7,A8,A9,A01,A02,A02s,A03,A03s,A04,A04s,A04e,A05,A05s,A06,A07,A10,A10s,A11,A12,A13,A14,A15,A16,A17,A20,A20s,A21s,A22,A23,A24,A25,A26,A30,A30s,A31,A32,A33,A34,A35,A36,A37,A50,A51,A52,A52s,A53,A54,A55,A56,A57,A70,A71,A72,A73,M11,M12,M14,M15,M31,M32,M34,M51,S6,S6 Edge,S7,S7 Edge,S8,S8 Plus,S9,S9 Plus,S10e,S10,S10 Plus,S20,S20 Plus,S20 Ultra,S20 FE,S21,S21 Plus,S21 Ultra,S21 FE,S22,S22 Plus,S22 Ultra,S23,S23 Plus,S23 Ultra,S23 FE,S24,S24 Plus,S24 Ultra,S24 FE,S25,S25 Plus,S25 Edge,S25 Ultra,S25 FE,S26,S26 Plus,S26 Ultra,Note 5,Note 8,Note 9,Note 10,Note 10 Plus,Note 20,Note 20 Ultra,Z Flip,Z Flip 3,Z Flip 4,Z Flip 5,Z Flip 6,Z Flip 7,Z Fold 2,Z Fold 3,Z Fold 4,Z Fold 5,Z Fold 6,Z Fold 7',
+'Xiaomi / Redmi / Poco':'Redmi 4X,Redmi 5,Redmi 5 Plus,Redmi 6,Redmi 6A,Redmi 7,Redmi 7A,Redmi 8,Redmi 8A,Redmi 9,Redmi 9A,Redmi 9C,Redmi 9T,Redmi 10,Redmi 10A,Redmi 10C,Redmi 12,Redmi 12C,Redmi 13,Redmi 13C,Redmi 14C,Redmi 15,Redmi 15C,Redmi Note 4,Redmi Note 5,Redmi Note 6 Pro,Redmi Note 7,Redmi Note 8,Redmi Note 8 Pro,Redmi Note 9,Redmi Note 9 Pro,Redmi Note 9S,Redmi Note 10,Redmi Note 10 Pro,Redmi Note 11,Redmi Note 11 Pro,Redmi Note 12,Redmi Note 12 Pro,Redmi Note 13,Redmi Note 13 Pro,Redmi Note 14,Redmi Note 14 Pro,Redmi Note 15,Redmi Note 15 Pro,Mi 5,Mi 6,Mi 8,Mi 9,Mi 9T,Mi 10,Mi 10T,Mi 11,11T,12,12T,13,13T,14,14T,15,15T,17,Poco F1,Poco F3,Poco F4,Poco F5,Poco F6,Poco F7,Poco X3,Poco X3 Pro,Poco X4 Pro,Poco X5,Poco X6,Poco X7,Poco M3,Poco M4 Pro,Poco M5,Poco M6,Poco C65,Poco C75',
+'Oppo':'F1,F3,F5,F7,F9,F11,F11 Pro,F15,F17,F19,F21 Pro,F25 Pro,F27,F29,A3s,A5 (2018),A5s,A7,A1k,A5 (2020),A9 (2020),A12,A15,A16,A17,A18,A31,A38,A52,A53,A54,A55,A57,A58,A60,A72,A73,A74,A76,A77,A78,A91,A92,A94,A95,A96,A98,A3,A3x,A5,A5x,A5 Pro,Reno,Reno 2,Reno 3,Reno 4,Reno 5,Reno 6,Reno 7,Reno 8,Reno 8T,Reno 10,Reno 11,Reno 11F,Reno 12,Reno 12F,Reno 13,Reno 13F,Reno 14,Reno 14F,Find X2,Find X3,Find X5,Find X8,Find X9',
+'Realme':'C1,C2,C3,C11,C12,C15,C17,C20,C21,C21Y,C25,C25Y,C30,C31,C33,C35,C51,C53,C55,C61,C63,C65,C67,C71,C75,C85,Note 50,Note 60,Note 70,3,3 Pro,5,5i,5 Pro,6,6i,6 Pro,7,7i,7 Pro,8,8 Pro,8i,9,9i,9 Pro,10,11,11 Pro,12,12 Pro,13,13 Pro,14,14 Pro,15,15 Pro,GT Master,GT Neo',
+'Vivo':'Y53,Y71,Y81,Y83,Y85,Y91,Y93,Y95,Y11,Y12,Y15,Y17,Y19,Y12s,Y20,Y21,Y30,Y31,Y33s,Y50,Y51,Y53s,Y15s,Y16,Y22,Y35,Y02,Y17s,Y18,Y27,Y36,Y03,Y28,Y19s,Y29,Y39,V5,V7,V9,V11,V15,V17,V19,V20,V21,V23,V25,V27,V29,V30,V40,V50,V60',
+'Huawei':'Y3,Y5,Y6,Y7 Prime,Y9 (2018),Y9 (2019),Y9 Prime,Y6p,Y7a,Y8p,Y9a,GR3,GR5,P8,P8 Lite,P9,P9 Lite,P10,P10 Lite,P20,P20 Lite,P20 Pro,P30,P30 Lite,P30 Pro,P40,P40 Lite,P40 Pro,P50,P60,Pura 70,Pura 80,Mate 8,Mate 9,Mate 10,Mate 10 Lite,Mate 20,Mate 20 Lite,Mate 20 Pro,Mate 30,Mate 40,Mate 50,Mate 60,Nova 3i,Nova 5T,Nova 7i,Nova 8i,Nova 9,Nova 10,Nova 11,Nova 12,Nova 13',
+'Honor':'7X,8X,9X,8A,8S,9A,9S,10 Lite,20,50,70,90,200,200 Lite,400,400 Lite,X5,X6,X6a,X6b,X6c,X7,X7a,X7b,X7c,X8,X8a,X8b,X8c,X9,X9a,X9b,X9c,X9d,Magic 5,Magic 6,Magic 7',
+'Infinix':'Hot 4,Hot 5,Hot 6,Hot 7,Hot 8,Hot 9,Hot 10,Hot 11,Hot 12,Hot 20,Hot 30,Hot 40,Hot 50,Hot 60,Smart 2,Smart 3,Smart 4,Smart 5,Smart 6,Smart 7,Smart 8,Smart 9,Smart 10,Note 3,Note 4,Note 5,Note 7,Note 8,Note 10,Note 11,Note 12,Note 30,Note 40,Note 50,Zero 8,Zero 20,Zero 30,Zero 40',
+'Tecno':'Spark,Spark 2,Spark 3,Spark 4,Spark 5,Spark 6,Spark 7,Spark 8,Spark 9,Spark 10,Spark 20,Spark 30,Spark 40,Spark Go,Camon CX,Camon 11,Camon 12,Camon 15,Camon 16,Camon 17,Camon 18,Camon 19,Camon 20,Camon 30,Camon 40,Pova,Pova 2,Pova 4,Pova 5,Pova 6,Pova 7',
+'Nokia':'2,3,5,6,7 Plus,8,2.2,2.3,2.4,3.1,3.2,3.4,4.2,5.1,5.3,5.4,6.1,6.2,7.1,7.2,8.1,C1,C10,C20,C21,C30,C31,C32,G10,G11,G20,G21,G22,G42,X10,X20',
+'OnePlus':'2,3,3T,5,5T,6,6T,7,7T,7 Pro,8,8T,8 Pro,9,9 Pro,10 Pro,10T,11,12,13,15,Nord,Nord 2,Nord 3,Nord 4,Nord 5,Nord CE',
+'Google Pixel':'Pixel,2,3,3a,4,4a,5,5a,6,6a,6 Pro,7,7a,7 Pro,8,8a,8 Pro,9,9a,9 Pro,10,10 Pro',
+'Motorola':'',
+'Sony':'',
+'LG':'',
+'Lenovo':'',
+'itel':''};
+
+const OTHER='موديل تاني';
+let pendingText='';
+
+function fill(s,first,list){s.length=0;s.add(new Option(first,''));for(const x of list)s.add(new Option(x))}
+function toggleOther(on){$('other').hidden=$('other').disabled=!on}
+
+fill($('brand'),'اختار الشركة',[...Object.keys(PHONES),'شركة تانية']);
+fill($('model'),'اختار الموديل',[]);
+
+$('brand').onchange=()=>{
+  const b=$('brand').value;
+  const m=PHONES[b]?PHONES[b].split(','):[];
+  fill($('model'),'اختار الموديل',b?[...m,OTHER]:[]);
+  $('model').disabled=!b;
+  const isEmptyBrand=Boolean(b && !m.length);
+  $('modelNote').hidden=!isEmptyBrand;
+  if(isEmptyBrand){
+    $('model').value=OTHER;
+    toggleOther(true);
+    $('other').focus();
+  }else{
+    toggleOther($('model').value===OTHER);
+  }
+  $('previewBox').hidden=true;
+};
+
+$('model').onchange=()=>{
+  toggleOther($('model').value===OTHER);
+  $('previewBox').hidden=true;
+};
+
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  if(!WHATSAPP){$('msg').textContent='رقم الواتساب لسه ما اتضافش.';return}
+  const modelName=$('model').value===OTHER?$('other').value.trim():$('model').value;
+  pendingText='أنا '+$('name').value.trim()+'\nالموبايل: '+$('brand').value+' '+modelName+'\nالعطل: '+$('fault').value.trim();
+  $('previewText').textContent=pendingText;
+  $('previewBox').hidden=false;
+  $('msg').textContent='';
+  $('previewBox').scrollIntoView({behavior:'smooth'});
+};
+
+$('confirmSend').onclick=()=>{
+  if(!pendingText)return;
+  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(pendingText),'_blank','noopener');
+};
+
+$('editOrder').onclick=()=>{
+  $('previewBox').hidden=true;
+  $('name').focus();
+};
+</script>
+</body>
+</html>
